@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>I.M❤️</title>
+        <meta name="description" content="Una carta a través del tiempo y del espacio">
+        <link rel="icon" type="image/png" href="Img/cake.png">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="CSS/styles.css">
+    </head>
+    <body>
+        <!-- Fondo: estrellas y efectos -->
+        <canvas id="stars" aria-hidden="true"></canvas>
+        <canvas id="fx" aria-hidden="true"></canvas>
+
+        <!-- INICIA INTRO: carta de Hogwarts -->
+        <section id="intro" class="intro">
+            <button id="sobre" class="sobre" aria-label="Abrir la carta">
+                <span class="sobre-solapa"></span>
+                <span class="sobre-texto">
+                    <span class="sobre-para">Para:</span>
+                    <span id="intro-nombre" class="sobre-nombre"></span>
+                    <span class="sobre-direccion">
+                        Órbita alrededor de Gargantua<br>
+                        Sistema de Miller, Galaxia lejana<br>
+                        Más allá del agujero de gusano
+                    </span>
+                </span>
+                <span class="sello">✦</span>
+            </button>
+            <p class="intro-hint">Toca el sello para abrir · <em>sube el volumen</em></p>
+        </section>
+        <!-- TERMINA INTRO -->
+
+        <main id="contenido" class="oculto">
+            <!-- HERO: Gargantua -->
+            <section class="hero">
+                <div class="gargantua" aria-hidden="true">
+                    <div class="bh-halo"></div>
+                    <div class="bh-disk bh-disk-back"></div>
+                    <div class="bh-core"></div>
+                    <div class="bh-disk bh-disk-front"></div>
+                </div>
+                <p class="eyebrow" id="hero-fecha"></p>
+                <h1 class="titulo">Feliz cumpleaños</h1>
+                <p class="nombre" id="hero-nombre"></p>
+                <p class="subtitulo">Hoy el universo celebra que existes.</p>
+                <span class="scroll-hint" aria-hidden="true">⌄</span>
+            </section>
+
+            <!-- CITAS -->
+            <section class="citas reveal">
+                <blockquote>
+                    <p>“El amor es lo único que somos capaces de percibir que trasciende las dimensiones del tiempo y del espacio.”</p>
+                    <cite>— Interstellar</cite>
+                </blockquote>
+                <div class="separador">✦</div>
+                <blockquote>
+                    <p>“Las palabras son, en mi no tan humilde opinión, nuestra más inagotable fuente de magia.”</p>
+                    <cite>— Albus Dumbledore</cite>
+                </blockquote>
+            </section>
+
+            <!-- ESTANTERÍA (tesseract + biblioteca de Hogwarts) -->
+            <section class="estanteria-sec reveal">
+                <h2>La estantería del tiempo</h2>
+                <p class="seccion-sub">Detrás de cada libro hay un mensaje. Elige uno.</p>
+                <div id="estanteria" class="estanteria"></div>
+            </section>
+
+            <!-- MORSE (el reloj de Murph) -->
+            <section class="morse-sec reveal">
+                <h2>Un mensaje en código</h2>
+                <p class="seccion-sub">Como el reloj de Murph, alguien te habla desde el otro lado.</p>
+                <div class="reloj" aria-hidden="true">
+                    <div class="reloj-luz" id="morse-luz"></div>
+                    <div class="reloj-aguja" id="morse-aguja"></div>
+                </div>
+                <p class="morse-codigo" id="morse-codigo" aria-hidden="true"></p>
+                <p class="morse-texto" id="morse-texto" aria-live="polite"></p>
+            </section>
+
+            <!-- PASTEL -->
+            <section class="pastel-sec reveal">
+                <h2>Pide un deseo</h2>
+                <p class="seccion-sub">Cierra los ojos, piensa en él y apaga las velas.</p>
+                <div class="pastel" aria-hidden="true">
+                    <div class="velas">
+                        <span class="vela"><i class="llama"></i></span>
+                        <span class="vela"><i class="llama"></i></span>
+                        <span class="vela"><i class="llama"></i></span>
+                    </div>
+                    <div class="pastel-piso piso-1"></div>
+                    <div class="pastel-piso piso-2"></div>
+                    <div class="plato"></div>
+                </div>
+                <button id="nox" class="boton">Nox <small>(apagar velas)</small></button>
+                <div id="final" class="final oculto">
+                    <p id="mensaje-final"></p>
+                    <p class="firma">Travesura realizada ✦</p>
+                </div>
+            </section>
+
+            <footer>
+                <span class="footer-linea" aria-hidden="true"></span>
+                <p class="footer-texto">Hecho con magia, con amor y un poco de física</p>
+                <p class="footer-firma">con cariño, Carlos</p>
+            </footer>
+        </main>
+
+        <!-- Snitch dorada (clic para un secreto) -->
+        <button id="snitch" class="snitch oculto" aria-label="Atrapa la snitch dorada">
+            <svg viewBox="0 0 120 40" aria-hidden="true">
+                <path class="ala ala-izq" d="M48 20 C30 4, 8 2, 2 10 C14 12, 26 16, 48 22 Z"/>
+                <path class="ala ala-der" d="M72 20 C90 4, 112 2, 118 10 C106 12, 94 16, 72 22 Z"/>
+                <circle cx="60" cy="22" r="11"/>
+            </svg>
+        </button>
+
+        <!-- Modal de mensajes -->
+        <dialog id="modal" class="modal">
+            <h3 id="modal-titulo"></h3>
+            <img id="modal-imagen" class="modal-imagen oculto" alt="Un recuerdo">
+            <p id="modal-texto"></p>
+            <button class="boton" id="modal-cerrar">Cerrar</button>
+        </dialog>
+
+        <!-- Música -->
+        <audio id="musica" src="Audio/cornfield-chase.mp3" loop preload="auto"></audio>
+        <button id="btn-musica" class="btn-musica oculto" aria-label="Pausar música">♫</button>
+
+        <script src="JS/main.js"></script>
+    </body>
+</html>
